@@ -1,5 +1,5 @@
 ---
-title: o scale-to-zero que nunca acontecia: o mebrifa e o limite do neon free
+title: "o scale-to-zero que nunca acontecia: o mebrifa e o limite do neon free"
 date: 2026-12-15
 description: o banco do mebrifa estava consumindo o plano free dormindo quase nunca. 81,8 de 100 CU-hours em 14 de dezembro, milhares de acordadas por dia vindas de workers, health check e abas escondidas, e correções difíceis de ver em gráfico de CPU.
 ---
