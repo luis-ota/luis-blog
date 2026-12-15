@@ -2,6 +2,7 @@
 title: i ran my coding agent on a colab gpu, and it compacted itself to death
 date: 2026-12-13
 description: a local opencode, a rented colab gpu, three dead tunnels and a 17.6k-token baseline hiding inside a 32k context window. the whole build log, measured in the database.
+img: /images/colab-gpu-coding-agent/cover.jpg
 ---
 
 a tweet claimed a 35B model (qwen4-35B-a3b, 3B active) was decoding at up to 195 tok/s on a single rtx 3060 with a custom llama.cpp fork. my question was smaller and more practical: can i keep my coding agent on this laptop — files, shell, tools — and rent the inference from a colab gpu?
@@ -54,6 +55,8 @@ inkling deserves a footnote: the 975b original and 594b "2 small" need 600 gb an
 ## the harness broke in every interesting way
 
 the harness is small: a local orchestrator (login with an isolated test account, doctor checks, serve/stop), a server script that runs inside the colab vm (download gguf → build llama.cpp → serve → tunnel), and status polling. isolating the second google account took one trick worth stealing: the colab cli keeps a single oauth token in the os keyring, so i forced a file-backed keyring backend via `PYTHON_KEYRING_BACKEND` plus a separate `--config`. the test account's token lives in one 0600 file in the harness folder; my main login is never touched.
+
+![a technician crouching with a laptop beside a server rack](inline.jpg)
 
 then reality filed its bug reports:
 

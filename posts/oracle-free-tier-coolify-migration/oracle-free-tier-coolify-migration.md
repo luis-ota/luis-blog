@@ -2,13 +2,14 @@
 title: rebuilding everything on oracle's free tier, at zero cost, in one night
 date: 2026-11-15
 description: three vms, one coolify, eighteen apps, a billing scare, twenty rogue instances and a ci/cd that finally points at the right place. what broke and what i'd do again.
+img: /images/oracle-free-tier-coolify-migration/cover.jpg
 ---
-
-Listen to `lofi hip hop for people who have no money` while reading!
 
 I had one rule for this migration: **it must cost exactly zero.** Not "almost zero". Zero. I'm not in a position where a surprise invoice is a funny anecdote, so every command that touched the cloud had to pass a mental "can this bill me?" check first.
 
 This is the story of tearing down my whole infrastructure on Oracle Cloud's Always Free tier and rebuilding it from scratch, with an AI agent doing the typing while I mostly yelled "in background!" at it.
+
+![technicians installing servers in a data center rack](inline.jpg)
 
 ## where we started
 

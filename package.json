@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "bun run prebuild && next dev",
     "act": "act -s ACTIONS_RUNTIME_TOKEN=dummy-token --artifact-server-path /tmp/artifacts",
-    "build": "next build",
+    "build": "bun run prebuild && next build",
     "start": "bun run postbuild-local && bunx serve@latest out",
-    "prebuild": "tsx lib/copy-images.ts",
+    "prebuild": "tsx lib/validate-posts.ts && tsx lib/copy-images.ts",
     "postbuild-local": "mkdir -p out/luis-blog/ && cp -r out/index.txt out/luis-blog.txt && cp -r out/_next out/luis-blog && cp -r out/images out/luis-blog && cp -r out/docs out/luis-blog",
     "deploy-local": "bun install && bun run build && bun run start"
 

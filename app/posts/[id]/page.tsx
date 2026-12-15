@@ -66,9 +66,11 @@ export default async function PostPage({ params }: Props) {
     ) {
       const firstImage = metadata.openGraph.images[0];
       if (typeof firstImage === "object" && "url" in firstImage) {
-        firstImage.url = postData.img?.startsWith("http")
-          ? postData.img
-          : `https://blog.wired.rs${postData.img}` || "";
+        if (postData.img) {
+          firstImage.url = postData.img.startsWith("http")
+            ? postData.img
+            : `https://blog.wired.rs${postData.img}`;
+        }
         firstImage.width = 1200;
         firstImage.height = 630;
       }
@@ -81,9 +83,11 @@ export default async function PostPage({ params }: Props) {
     metadata.twitter.images &&
     Array.isArray(metadata.twitter.images)
   ) {
-    metadata.twitter.images[0] = postData.img?.startsWith("http")
-      ? postData.img
-      : `https://blog.wired.rs${postData.img}` || "";
+    if (postData.img) {
+      metadata.twitter.images[0] = postData.img.startsWith("http")
+        ? postData.img
+        : `https://blog.wired.rs${postData.img}`;
+    }
   }
 
   const postCanonicalUrlWired = `https://blog.wired.rs/posts/${postData.id}`;
@@ -136,11 +140,11 @@ export default async function PostPage({ params }: Props) {
 
       <div className="pagina-post limite">
       <div className="post-cabeca">
-        <p className="post-data">publicado em {formatarData(postData.date)}</p>
+        <p className="post-data">published on {formatarData(postData.date)}</p>
         <h1 className="post-titulo-grande">{postData.title}</h1>
         <div className="post-metricas">
           <Eye size={16} aria-hidden />
-          <Image src={hitsBadgeUrl} alt="visualizações" width={90} height={20} />
+          <Image src={hitsBadgeUrl} alt="views" width={90} height={20} />
         </div>
       </div>
 
@@ -161,7 +165,7 @@ export default async function PostPage({ params }: Props) {
 
       <p style={{ textAlign: "center", marginTop: "26px" }}>
         <Link className="link-marca" href="/">
-          ← voltar para o arquivo
+          ← back to the archive
         </Link>
       </p>
       </div>

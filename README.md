@@ -11,6 +11,8 @@ welcome to my personal blog! i will post things that i thing is cool.
 
 each blog post is stored in its own folder with the md post inside and assets.
 
+posts must follow the rules in [AGENTS.md](AGENTS.md): thumbnail image for the post list, at least one inline image in the body, english text, and music only if it fits. `bun run prebuild` validates this and fails the build when a post is missing required images.
+
 ## build locally
 ```sh
 bun run deploy-local

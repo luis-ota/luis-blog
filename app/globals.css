@@ -355,6 +355,7 @@ a { color: inherit; }
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
     transform 0.15s ease;
 }
+.post-card:not(:has(> .post-img)) { grid-template-columns: minmax(0, 1fr); }
 .post-card:hover {
   background: var(--indigo);
   border-color: var(--indigo);
@@ -569,6 +570,8 @@ a { color: inherit; }
 .markdown-body :not(pre) > code { word-break: break-word; }
 
 .markdown-body table { display: table; width: 100%; }
+.markdown-body th,
+.markdown-body td { overflow-wrap: break-word; }
 .markdown-body th {
   background: rgba(169, 174, 230, 0.16);
   color: var(--indigo-forte);
@@ -642,6 +645,22 @@ a { color: inherit; }
   .nav-texto { display: none; }
   .markdown-body { font-size: 0.94rem; }
   .markdown-body pre { padding: 14px 14px; font-size: 0.86em; }
+  .markdown-body table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      linear-gradient(to right, var(--creme) 55%, transparent),
+      linear-gradient(to left, var(--creme) 55%, transparent),
+      linear-gradient(to right, rgba(31, 31, 110, 0.2), transparent),
+      linear-gradient(to left, rgba(31, 31, 110, 0.2), transparent);
+    background-repeat: no-repeat;
+    background-size: 44px 100%, 44px 100%, 18px 100%, 18px 100%;
+    background-position: 0 0, 100% 0, 0 0, 100% 0;
+    background-attachment: local, local, scroll, scroll;
+  }
   .lang-pill { min-width: 92px; padding: 7px 12px; }
   .fundo-quadrado,
   .fundo-globo { opacity: 0.14; }

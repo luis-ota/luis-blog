@@ -57,7 +57,7 @@ export default async function Home() {
         <p className="rotulo">notas e relatos de campo</p>
         <h1 className="script">notas</h1>
         <p className="lead">
-          sobre código, servidores, linux e o que mais der vontade de escrever.
+          about code, servers, linux, and whatever else i feel like writing.
         </p>
       </section>
 
@@ -126,7 +126,7 @@ export default async function Home() {
                 </Link>
               ))
             ) : (
-              <p className="vazio">nenhum post ainda.</p>
+              <p className="vazio">no posts yet.</p>
             )}
           </div>
         </div>
