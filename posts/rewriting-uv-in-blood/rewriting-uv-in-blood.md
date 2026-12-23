@@ -315,7 +315,7 @@ the honest answer was **no** — 100% on the core harness, ~94–95% on the CLI 
 - **project & scripts:** `uv init --vcs none|git`, `uv init --script` (PEP 723 scaffolding), `uv add --optional`, `uv add --group`, `uv add --editable ../localpkg` (verified live editable import), and `uv run --with` outside any project.
 - **metadata & indexes:** descriptive RFC 822 `METADATA` parsing + exact `uv pip show` output, `src/find_links.blood`, `--find-links` / `--no-index` CLI flags, and `uv.toml` `[[index]]` / `find-links` / `no-index` / `file://` local wheelhouse support.
 - **build, publish, tool audit & self update:** custom in-tree PEP 517 `uv build` fallback (`backend-path = ["."]`, verified building both `.whl` and `.tar.gz`), `uv publish` reading metadata directly from distribution internals, live OSV `uv tool audit`, real GitHub-release `uv self update --check`, and global flags (`--no-config`, `--directory`, `-q`, `--no-cache`, `--verbose`, `--color`, `--system-certs`, `--allow-insecure-host`).
-- **release infrastructure:** GitHub Actions CI + Release workflows, `CHANGELOG.md`, `RELEASING.md`, and `install.sh`.
+- **release infrastructure:** GitHub Actions CI + Release + Pages workflows (all green on `ef74668`), `CHANGELOG.md`, `RELEASING.md`, `install.sh`, and the published GitHub Release [`v0.13.6`](https://github.com/wired-layer-co-labs/uv-blood/releases/tag/v0.13.6) (`uv-blood-0.13.6-linux-x86_64.tar.gz`, 5.56 MB tarball + `SHA256SUMS.txt`).
 
 QA Pass 5 re-ran every Pass 4 check plus all 28 new gap-closure checks against the fresh `5.80 MB` release binary: **147 / 147 passed (100%), 0 residual bugs**, alongside **296 / 296** passing Blood tests across **37,839 LOC** (71 files: 35 production modules + 36 test suites).
 
@@ -343,6 +343,7 @@ closing every documented CLI gap doesn't turn a one-afternoon rewrite into a mul
 ## links
 
 - **GitHub repository:** [github.com/wired-layer-co-labs/uv-blood](https://github.com/wired-layer-co-labs/uv-blood)
+- **GitHub release (`v0.13.6`):** [github.com/wired-layer-co-labs/uv-blood/releases/tag/v0.13.6](https://github.com/wired-layer-co-labs/uv-blood/releases/tag/v0.13.6)
 - **Live site & interactive benchmarks:** [uv-blood.wired.rs](https://uv-blood.wired.rs/)
 - **Pass 5 FINAL QA report (147/147):** [docs/QA-REPORT.md](https://github.com/wired-layer-co-labs/uv-blood/blob/main/docs/QA-REPORT.md)
 - **Blood language:** [blood-lang.org](https://blood-lang.org/) · [github.com/anomalyco/blood](https://github.com/anomalyco/blood)
