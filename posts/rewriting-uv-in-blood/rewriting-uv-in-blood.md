@@ -1,7 +1,7 @@
 ---
-title: "i rewrote uv from scratch in blood with a multi-agent swarm (33k loc in one afternoon)"
+title: "i rewrote uv from scratch in blood with a multi-agent swarm (37.8k loc in one afternoon)"
 date: 2026-12-23
-description: "blood 0.0.20, 23 opencode sessions, three gemini panes orchestrated via herdr, 93 commits across isolated git worktrees, 12 real bugs hunted down to 119/119 qa checks, and honest benchmarks against upstream rust uv 0.13.6."
+description: "blood 0.0.20, 23 opencode sessions, three gemini panes orchestrated via herdr, 110+ commits across isolated git worktrees, 12 real bugs hunted down to 147/147 qa checks, release v0.13.6, and honest benchmarks against upstream rust uv 0.13.6."
 img: /images/rewriting-uv-in-blood/cover.png
 ---
 
@@ -11,9 +11,9 @@ at 14:20 on december 23, 2026, i opened a fresh opencode session and typed three
 > then swarm the maximum subagents you can, also use agy-acct through herdr --help
 > your goal is to rewrite UV (https://docs.astral.sh/uv/) in blood
 
-two hours and forty minutes later, at 17:00, `origin/main` held **33,098 lines of pure Blood** across **67 files** (34 production modules + 33 test suites), **0 `unsafe` blocks**, **265/265 passing tests**, a **5.14 MB** native x86_64 release binary, **119/119** independent acceptance checks passing against upstream Rust `uv 0.13.6`, and a live interactive 3D presentation site at [uv-blood.wired.rs](https://uv-blood.wired.rs/).
+three and a half hours later, `origin/main` held tag **`v0.13.6`** (`ef74668`): **37,839 lines of pure Blood** across **71 files** (35 production modules + 36 test suites), **0 `unsafe` blocks**, **296/296 passing tests**, a **5.80 MB** native x86_64 release binary, **147/147** independent acceptance checks passing against upstream Rust `uv 0.13.6` with **0 residual bugs**, CI/Release workflows + `install.sh` + `CHANGELOG.md`, and a live interactive 3D presentation site at [uv-blood.wired.rs](https://uv-blood.wired.rs/).
 
-this is the full build log — every architectural decision, every git worktree, every database token count, all 12 bugs that independent QA caught, the real benchmarks (including where upstream Rust `uv` still destroys us by 31×), and the final gap-closure wave still running after i asked the uncomfortable question: *"parity 1:1?"*
+this is the full build log — every architectural decision, every git worktree, every database token count, all 12 bugs that independent QA caught, the real benchmarks (including where upstream Rust `uv` still destroys us by 31×), and the final gap-closure wave that took the project from "core works" to **147/147** green.
 
 ![uv-blood interactive 3D hero at uv-blood.wired.rs](cover.png)
 
@@ -104,8 +104,8 @@ pulling the exact telemetry from `~/.local/share/opencode/opencode.db` (`session
 | cache-read tokens | **286,990,464** |
 | output tokens | **634,776** |
 | reasoning tokens | **845,813** |
-| total git commits landed on `origin/main` (by 17:00) | **93** |
-| elapsed wall-clock time (first prompt to Pass 4 FINAL) | **2h 40m** |
+| total git commits landed on `origin/main` (through `v0.13.6`) | **113** |
+| elapsed wall-clock time (first prompt to Pass 5 FINAL `v0.13.6`) | **3h 35m** |
 
 note that the ~287M cache-read tokens are why multi-agent orchestration didn't stall on latency — prompt caching did almost all the heavy lifting while 22 short-lived subagents worked in parallel on disjoint modules.
 
@@ -120,7 +120,7 @@ it was not magic. real friction showed up and had to be handled live:
 
 ---
 
-## wave 1 to wave 4: how 33,098 loc landed
+## wave 1 to wave 5: how 37,839 loc landed
 
 looking at `git log --reverse` on `origin/main`, the build unfolded in four sharp waves:
 
@@ -220,7 +220,7 @@ across four passes (`Pass 1` → `Pass 4 FINAL`), the harness caught **12 real b
 
 two of those bugs (`BUG-09` and `BUG-10`) are textbook examples of why end-to-end QA pays for itself: `BUG-09` only fails on Linux symlinks (not copies, not unit tests of `rewrite_uvx_argv`), and `BUG-10` only fails if you parse the stdout of `uv export --format pylock.toml` instead of just checking `rc=0`.
 
-### pass 4 final qa matrix (`3313d76` / `aedc3c7`)
+### pass 5 final qa matrix (`b34bd97` / `ef74668`, `v0.13.6`)
 
 | command group | passed / total |
 |---|---:|
@@ -236,8 +236,9 @@ two of those bugs (`BUG-09` and `BUG-10`) are textbook examples of why end-to-en
 | `format` (auto-`ruff`) / `check` (auto-`ty`) / `audit` (live OSV: 22 vulns on `urllib3==1.26.4`) | 8 / 8 |
 | `uv.toml` / `--config-file` / `CLI > env > config` precedence | 4 / 4 |
 | bidirectional rev-5 `uv.lock` (`real uv lock --locked`, `real uv tree --frozen`, `uv-blood lock --locked`) | 3 / 3 |
+| **Pass 5 gap-closure suite** (`init --vcs/--script`, `add --optional/--group/--editable`, `run --with`, `pip show`, `--find-links`/`--no-index`/`[[index]]`, custom PEP 517 `build`, `publish` dist metadata, `tool audit`, `self update --check`, global flags) | **28 / 28** |
 | core error / exit codes | 3 / 3 |
-| **total** | **119 / 119 (100%) — 0 residual bugs** |
+| **total** | **147 / 147 (100%) — 0 residual bugs** |
 
 ---
 
@@ -275,7 +276,7 @@ every benchmark below was measured locally on **AMD Ryzen 7 3700U (8 threads), L
 | metric | `uv-blood` | `uv 0.13.6` | delta |
 |---|---:|---:|---|
 | release binary (`0030cbf` benchmark snapshot) | **3.88 MB** | 36.03 MB | **9.28× smaller** |
-| release binary (`3313d76` full 34-module build) | **5.14 MB** | 36.03 MB | **7.02× smaller** |
+| release binary (`v0.13.6` full 35-module build) | **5.80 MB** | 36.03 MB | **6.22× smaller** |
 | peak RSS: `uv tree` (17 pkgs) | **5.71 MB** | 27.86 MB | **4.88× lower RAM** |
 | peak RSS: `uv cache size` | **5.25 MB** | 24.46 MB | **4.66× lower RAM** |
 | peak RSS: `uv pip list` (17 pkgs) | **5.73 MB** | 23.62 MB | **4.12× lower RAM** |
@@ -305,19 +306,26 @@ Playwright verification at 1440×900 and 390×844 caught four real UI bugs befor
 
 ---
 
-## honest scope and the final gap-closure wave
+## wave 5: closing every documented gap and shipping v0.13.6
 
 right after Pass 4 hit 119/119, i asked the coordinator a blunt question: *"parity 1:1?"*
 
-the honest answer was **no**:
+the honest answer was **no** — 100% on the core harness, ~94–95% on the CLI surface, ~90% on literal edge cases. so instead of stopping there, we launched one final seven-branch wave (`wt/gaps-project`, `wt/gaps-metadata`, `wt/gaps-index`, `wt/gaps-build`, `wt/gaps-tool`, `wt/gaps-selfupdate`, and `wt/release-infra`) and merged every single one onto `main` (`b34bd97` / `ef74668`, tagged **`v0.13.6`**):
 
-- **100%** on the 119-check acceptance harness covering all 24 top-level commands + `uvx`, live PyPI wheels, PEP 517 sdist builds, and bidirectional revision-5 `uv.lock`.
-- **~94–95%** on the CLI surface.
-- **~90%** on literal edge-case parity — missing `init --vcs`/`--script`, `add --optional`/`--group`/`--editable`, full `run --with`, descriptive `METADATA` fields in `pip show`, `[[index]]`/`--find-links`/`--no-index`, custom/C-extension PEP 517 backends in `uv build`, `uv tool audit`, real `uv self update`, and some global flags (`--no-cache`, `--verbose`, `--color`, `--system-certs`, `--allow-insecure-host`).
+- **project & scripts:** `uv init --vcs none|git`, `uv init --script` (PEP 723 scaffolding), `uv add --optional`, `uv add --group`, `uv add --editable ../localpkg` (verified live editable import), and `uv run --with` outside any project.
+- **metadata & indexes:** descriptive RFC 822 `METADATA` parsing + exact `uv pip show` output, `src/find_links.blood`, `--find-links` / `--no-index` CLI flags, and `uv.toml` `[[index]]` / `find-links` / `no-index` / `file://` local wheelhouse support.
+- **build, publish, tool audit & self update:** custom in-tree PEP 517 `uv build` fallback (`backend-path = ["."]`, verified building both `.whl` and `.tar.gz`), `uv publish` reading metadata directly from distribution internals, live OSV `uv tool audit`, real GitHub-release `uv self update --check`, and global flags (`--no-config`, `--directory`, `-q`, `--no-cache`, `--verbose`, `--color`, `--system-certs`, `--allow-insecure-host`).
+- **release infrastructure:** GitHub Actions CI + Release workflows, `CHANGELOG.md`, `RELEASING.md`, and `install.sh`.
 
-plus structural boundaries that take deeper work: dynamic sdists without static metadata, wheel-only build dependencies during sdist builds, single-threaded JSON/ZIP resolution & installation, and Linux `x86_64` runtime focus (even though multi-platform wheel tags exist in `tags.blood`).
+QA Pass 5 re-ran every Pass 4 check plus all 28 new gap-closure checks against the fresh `5.80 MB` release binary: **147 / 147 passed (100%), 0 residual bugs**, alongside **296 / 296** passing Blood tests across **37,839 LOC** (71 files: 35 production modules + 36 test suites).
 
-so at 17:22, instead of pretending 90% was 100%, we spun up one more six-branch wave (`wt/gaps-project`, `wt/gaps-metadata`, `wt/gaps-index`, `wt/gaps-build`, `wt/gaps-tool`, plus real `self update` and CI/releases/changelog) to close the remaining documented gaps and run QA Pass 5 right behind it.
+### honest structural boundaries that remain
+
+closing every documented CLI gap doesn't turn a one-afternoon rewrite into a multi-year Rust compiler team. three real boundaries remain:
+
+- **single-threaded JSON/ZIP cache vs PubGrub + `rkyv` + hardlinks:** offline locking and wheel extraction are serial rather than parallel hardlink/reflink caches.
+- **dynamic sdists & wheel-only build deps:** sdist resolution relies on static `PKG-INFO`/`[project]` metadata and resolves build-system deps from wheels.
+- **Linux `x86_64` runtime focus:** multi-platform PEP 427 wheel tags exist in `tags.blood`, while venv and runtime execution are tested and targeted primarily for Linux `x86_64`.
 
 ---
 
@@ -327,7 +335,7 @@ so at 17:22, instead of pretending 90% was 100%, we spun up one more six-branch 
 - **typed effects make agents dramatically better testers.** when `needs { http.Client, std.sys.Fs }` is enforced by the compiler, subagents don't invent half-broken mocks — they drop in `MemFs` and `http.Client.Stub` and test the real code path.
 - **separate the builder from the judge.** every single one of the 12 real bugs (`BUG-01` through `BUG-12`) was found by an independent QA agent running the compiled binary against real `uv 0.13.6` on live PyPI. none of them were caught by the worker that wrote the module.
 - **never trust `rc=0` alone.** `uv export --format pylock.toml` (`BUG-10`) and `uv pip tree --format json` (`BUG-12`) both returned exit code `0` while outputting the wrong format. assert on stdout structure, `diff -u` on mutated files, and real Python imports in `.venv`.
-- **blood 0.0.20 is already weirdly capable.** compiling 33,098 lines of systems code into a 5.14 MB zero-GC, zero-`unsafe` native binary that beats Rust `uv` on cold CLI startup and RAM — on a `0.0.20` compiler — is not a toy language result.
+- **blood 0.0.20 is already weirdly capable.** compiling 37,839 lines of systems code into a 5.80 MB zero-GC, zero-`unsafe` native binary that beats Rust `uv` on cold CLI startup and RAM — on a `0.0.20` compiler — is not a toy language result.
 - **honest benchmarks earn trust.** showing the 31× loss on serial wheel extraction right next to the 10.9× win on `cache size` and the 9.3× smaller binary is the difference between a real engineering report and hype.
 
 ---
@@ -336,5 +344,5 @@ so at 17:22, instead of pretending 90% was 100%, we spun up one more six-branch 
 
 - **GitHub repository:** [github.com/wired-layer-co-labs/uv-blood](https://github.com/wired-layer-co-labs/uv-blood)
 - **Live site & interactive benchmarks:** [uv-blood.wired.rs](https://uv-blood.wired.rs/)
-- **Pass 4 QA report (119/119):** [docs/QA-REPORT.md](https://github.com/wired-layer-co-labs/uv-blood/blob/main/docs/QA-REPORT.md)
+- **Pass 5 FINAL QA report (147/147):** [docs/QA-REPORT.md](https://github.com/wired-layer-co-labs/uv-blood/blob/main/docs/QA-REPORT.md)
 - **Blood language:** [blood-lang.org](https://blood-lang.org/) · [github.com/anomalyco/blood](https://github.com/anomalyco/blood)
