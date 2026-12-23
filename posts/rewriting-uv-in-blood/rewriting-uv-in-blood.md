@@ -11,7 +11,7 @@ at 14:20 on december 23, 2026, i opened a fresh opencode session and typed three
 > then swarm the maximum subagents you can, also use agy-acct through herdr --help
 > your goal is to rewrite UV (https://docs.astral.sh/uv/) in blood
 
-two hours and forty minutes later, at 17:00, `origin/main` held **33,098 lines of pure Blood** across **67 files** (34 production modules + 33 test suites), **0 `unsafe` blocks**, **265/265 passing tests**, a **5.14 MB** native x86_64 release binary, **119/119** independent acceptance checks passing against upstream Rust `uv 0.13.6`, a live interactive 3D presentation site at [uv-blood.wired.rs](https://uv-blood.wired.rs/), a published 12-post X thread, and a LinkedIn write-up.
+two hours and forty minutes later, at 17:00, `origin/main` held **33,098 lines of pure Blood** across **67 files** (34 production modules + 33 test suites), **0 `unsafe` blocks**, **265/265 passing tests**, a **5.14 MB** native x86_64 release binary, **119/119** independent acceptance checks passing against upstream Rust `uv 0.13.6`, and a live interactive 3D presentation site at [uv-blood.wired.rs](https://uv-blood.wired.rs/).
 
 this is the full build log — every architectural decision, every git worktree, every database token count, all 12 bugs that independent QA caught, the real benchmarks (including where upstream Rust `uv` still destroys us by 31×), and the final gap-closure wave still running after i asked the uncomfortable question: *"parity 1:1?"*
 
@@ -286,7 +286,7 @@ the pattern makes complete engineering sense: for CLI startup, binary footprint,
 
 ---
 
-## the 3d presentation site and social launch
+## the 3d presentation site
 
 the first placeholder site deployed to `uv-blood.wired.rs` was ugly enough that i interrupted QA and told `p2` to throw it out and study [blood-lang.org](https://blood-lang.org/).
 
@@ -303,16 +303,11 @@ Playwright verification at 1440×900 and 390×844 caught four real UI bugs befor
 
 ![mobile hero view at 390px viewport width](mobile.png)
 
-at 17:16, with Pass 4 green at `119/119`, `265/265` Blood tests passing, and `https://uv-blood.wired.rs/` live, we published:
-
-- a 12-post all-lowercase English thread on X tagging `@thdxr`, `@kitlangton`, `@ryanvogel`, and `@sseraphini`: [x.com/wiredlain_00/status/2135829983935320215](https://x.com/wiredlain_00/status/2135829983935320215)
-- a technical post on LinkedIn tagging Anomaly: [linkedin.com/feed/update/urn:li:ugcPost:7541597176250982400](https://www.linkedin.com/feed/update/urn:li:ugcPost:7541597176250982400/)
-
 ---
 
 ## honest scope and the final gap-closure wave
 
-four minutes after publishing, i asked the coordinator a blunt question: *"parity 1:1?"*
+right after Pass 4 hit 119/119, i asked the coordinator a blunt question: *"parity 1:1?"*
 
 the honest answer was **no**:
 
@@ -343,5 +338,3 @@ so at 17:22, instead of pretending 90% was 100%, we spun up one more six-branch 
 - **Live site & interactive benchmarks:** [uv-blood.wired.rs](https://uv-blood.wired.rs/)
 - **Pass 4 QA report (119/119):** [docs/QA-REPORT.md](https://github.com/wired-layer-co-labs/uv-blood/blob/main/docs/QA-REPORT.md)
 - **Blood language:** [blood-lang.org](https://blood-lang.org/) · [github.com/anomalyco/blood](https://github.com/anomalyco/blood)
-- **X thread:** [x.com/wiredlain_00/status/2135829983935320215](https://x.com/wiredlain_00/status/2135829983935320215)
-- **LinkedIn post:** [linkedin.com/feed/update/urn:li:ugcPost:7541597176250982400](https://www.linkedin.com/feed/update/urn:li:ugcPost:7541597176250982400/)
